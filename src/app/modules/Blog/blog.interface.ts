@@ -6,6 +6,7 @@ export interface ICreateBlogPayload {
     categoryId: string;
     coverImage?: string;
     status?: BlogStatus
+    excerpt?: string
 }
 
 export interface IUpdateBlogPayload {
@@ -14,5 +15,6 @@ export interface IUpdateBlogPayload {
     content?: string;
     categoryId?: string;
     coverImage?: string;
-    status?: BlogStatus
+    status?: BlogStatus,
+    excerpt?: string
 }

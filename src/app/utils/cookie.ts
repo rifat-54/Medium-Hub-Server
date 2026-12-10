@@ -43,7 +43,7 @@ const setRefreshTokenInCookie = (res: Response, token: string) => {
 }
 
 const setBetterAuthSessionInCookie = (res: Response, token: string) => {
-    res.cookie("better_auth.session_token", token, {
+    res.cookie("better-auth.session_token", token, {
         httpOnly: true,
         secure: true,
         sameSite: "none",

@@ -11,8 +11,14 @@ export const checkAuth = (...authRole: UserRole[]) => {
 
     return async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const sessionToken = req.cookies["better_auth.session_token"]
-            console.log("sessionToken", sessionToken)
+            const sessionToken = req.cookies["better-auth.session_token"]
+            console.log("sessionToken => ", req.headers.cookie, sessionToken)
+
+            console.log("Cookie Header:", req.headers.cookie);
+            console.log("Parsed Cookies:", req.cookies);
+            console.log("All Cookie Names:", Object.keys(req.cookies || {}));
+
+
             if (!sessionToken) {
                 throw new AppError(status.UNAUTHORIZED, "Unauthorized")
             }

@@ -1,6 +1,15 @@
 import { auth } from "../../lib/auth";
+import { prisma } from "../../lib/prisma";
 import { tokenUtils } from "../../utils/cookie";
 import type { ILoginUserPayload, IRegisterUserPayload } from "./auth.interface";
+
+
+const getAllUsers = async () => {
+  const data = await prisma.user.findMany()
+
+  return data;
+}
+
 
 const registerUser = async (payload: IRegisterUserPayload) => {
   console.log("Registering user...");
@@ -91,4 +100,5 @@ const loginUser = async (payload: ILoginUserPayload) => {
 export const authServices = {
   registerUser,
   loginUser,
+  getAllUsers
 };

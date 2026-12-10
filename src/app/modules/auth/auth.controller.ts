@@ -57,7 +57,22 @@ const loginUser = catchAsync(
 )
 
 
+const getAllUsers = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await authServices.getAllUsers()
+
+    sendResponse(res, {
+      httpStatusCode: 200,
+      success: true,
+      message: "Users retrieved successfully",
+      data: result
+    })
+  }
+)
+
 export const authController = {
   registerUser,
-  loginUser
-};
+  loginUser,
+  getAllUsers
+} 
+

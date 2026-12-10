@@ -5,6 +5,20 @@ import { prisma } from "../../lib/prisma";
 import type { ICreateBlogPayload, IUpdateBlogPayload } from "./blog.interface";
 import { generateSlugFromTitle } from "./blog.utils";
 
+
+// reaction count for blog
+
+const reactionCount=(reactions: any)=>{
+    return reactions?.reduce((acc: any,reaction: any)=>{
+        if(reaction.type==="LIKE"){
+            acc.likes+=1;
+        }else if(reaction.type==="DISLIKE"){
+            acc.dislikes+=1;
+        }
+        return acc;
+    },{ likes: 0, dislikes: 0 });
+}
+    
 const createBlog = async (payload: ICreateBlogPayload, userId: string) => {
     console.log(payload);
 
@@ -20,14 +34,19 @@ const createBlog = async (payload: ICreateBlogPayload, userId: string) => {
 
     const slug = await generateSlugFromTitle(payload.title)
 
-    const excerpt = payload.content.length > 150 ?
+    let generatedexcerpt = ""
+
+    if(!payload.excerpt){
+        generatedexcerpt= payload.content.length > 150 ?
         payload.content.slice(0, 150).trim() + "..." :
         payload.content.trim() + "..."
+    }
+
 
     const updateData = {
         ...payload,
         slug,
-        excerpt,
+        excerpt: payload.excerpt || generatedexcerpt,
         authorId: userId,
     }
 
@@ -142,7 +161,7 @@ const updateStatus = async (id: string, blogStatus: BlogStatus) => {
 }
 
 const getAllBlog = async () => {
-    const data = await prisma.blog.findMany({
+    const blog = await prisma.blog.findMany({
         where: {
             status: BlogStatus.PUBLISHED
         },
@@ -158,7 +177,17 @@ const getAllBlog = async () => {
             reactions: true
         }
     })
-    return data
+
+    if(!blog) return null;
+
+    const result=blog.map((b)=>{
+        const {reactions,...blogData}=b
+        const reactionsCount=reactionCount(reactions)
+        return {...blogData,reactions, reactionsCount: reactionsCount}
+    })
+
+
+    return result;
 }
 
 // get all blog for admin with all status
@@ -180,9 +209,12 @@ const getAllBlogForAdmin = async () => {
 }
 
 const getBlogById = async (id: string) => {
-    const blog = await prisma.blog.findUnique({
+    const blog = await prisma.blog.findFirst({
         where: {
-            id
+            OR: [
+                { id },
+                { slug: id }
+            ]
         },
         include: {
             category: true,
@@ -193,10 +225,22 @@ const getBlogById = async (id: string) => {
                     email: true
                 }
             },
-            reactions: true
+            reactions: {
+                select: {
+                    type: true,
+                    userId: true
+                }
+            }
         }
     })
-    return blog
+
+    if(!blog) return null;
+
+    const reactionsCount=reactionCount(blog.reactions);
+
+    return {...blog,
+        reactionsCount
+    }
 }
 
 const getBlogBySlug = async (slug: string) => {
@@ -212,10 +256,18 @@ const getBlogBySlug = async (slug: string) => {
                     name: true,
                     email: true
                 }
-            }
+            },
+            reactions: true
         }
     })
-    return blog
+    if(!blog) return null;
+
+    const reactionsCount=reactionCount(blog.reactions);
+
+
+    return {...blog,
+        reactions:reactionsCount
+    }
 }
 
 const deleteBlog = async (id: string, userId: string) => {

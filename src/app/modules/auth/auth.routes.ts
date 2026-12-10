@@ -2,11 +2,14 @@ import { Router } from "express";
 import { authController } from "./auth.controller";
 import { checkAuth } from "../../middleware/checkAuth";
 import type { NextFunction, Request, Response } from "express";
+import { UserRole } from "../../../../generated/prisma/enums";
 
 const router = Router()
 
 router.post("/register", authController.registerUser)
 router.post("/login", authController.loginUser)
+
+router.get("/all-users", checkAuth(UserRole.ADMIN), authController.getAllUsers)
 
 router.get("/check", checkAuth(), (req: Request, res: Response, next: NextFunction) => {
     res.status(200).json({
