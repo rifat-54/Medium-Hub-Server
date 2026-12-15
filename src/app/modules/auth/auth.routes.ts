@@ -11,6 +11,8 @@ router.post("/login", authController.loginUser)
 
 router.get("/all-users", checkAuth(UserRole.ADMIN), authController.getAllUsers)
 
+router.post("/new-token", authController.getNewtoken)
+
 router.get("/check", checkAuth(), (req: Request, res: Response, next: NextFunction) => {
     res.status(200).json({
         success: true,
