@@ -1,9 +1,9 @@
 import type { Request, Response } from "express";
-import { authServices } from "./auth.services";
-import { tokenUtils } from "../../utils/cookie";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendResponse } from "../../shared/sendResponse";
-import AppError from "../../errorHelpers/appError";
+import { authServices } from "./auth.services.js";
+import { tokenUtils } from "../../utils/cookie.js";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendResponse } from "../../shared/sendResponse.js";
+import AppError from "../../errorHelpers/appError.js";
 import status from "http-status";
 
 const registerUser = catchAsync(
@@ -90,9 +90,9 @@ const getNewtoken=catchAsync(
 
         const {access_token,refresh_token,token}=result;
 
-            tokenUtils.setAccessTokenInCookie(res, access_token)
-    tokenUtils.setRefreshTokenInCookie(res, refresh_token)
-    tokenUtils.setBetterAuthSessionInCookie(res, token)
+        tokenUtils.setAccessTokenInCookie(res, access_token)
+        tokenUtils.setRefreshTokenInCookie(res, refresh_token)
+        tokenUtils.setBetterAuthSessionInCookie(res, token)
 
         sendResponse(res,{
             httpStatusCode:status.OK,
@@ -103,8 +103,41 @@ const getNewtoken=catchAsync(
     }
 )
 
+const logOut=catchAsync(
+    async(req:Request,res:Response)=>{
+
+        const betterAuthSessionToken=req.cookies["better-auth.session_token"]
+
+        const result=await authServices.logOut(betterAuthSessionToken)
+
+        tokenUtils.clearCookie(res,"access_token",{
+            httpOnly:true,
+            secure:true,
+            sameSite:"none"
+        })
+        tokenUtils.clearCookie(res,"refresh_token",{
+            httpOnly:true,
+            secure:true,
+            sameSite:"none"
+        })
+        tokenUtils.clearCookie(res,"better-auth.session_token",{
+            httpOnly:true,
+            secure:true,
+            sameSite:"none"
+        })
+
+        sendResponse(res,{
+            httpStatusCode:status.OK,
+            success:true,
+            message:"Successfully Logout",
+            data:result
+        })
+    }
+)
+
 
 export const authController = {
+  logOut,
   registerUser,
   loginUser,
   getAllUsers,

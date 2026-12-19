@@ -1,11 +1,11 @@
 import type { NextFunction, Request, Response } from "express"
-import AppError from "../errorHelpers/appError"
-import { envVariables } from "../config/env"
-import { Prisma } from "../../../generated/prisma/client"
+import AppError from "../errorHelpers/appError.js"
+import { envVariables } from "../config/env.js"
+import { Prisma } from "../../generated/prisma/client.js"
 import z from "zod"
 import httpStatus, { status } from "http-status"
-import { handlePrismaClientKnownRequestError, handlePrismaClientUnknownRequestError, handlePrismaClientValidationError, handlerPrismaClientInitializationError, handlerPrismaClientRustPanicError } from "../errorHelpers/handlePrismaErrors"
-import { handleZodError } from "../errorHelpers/handleZodError"
+import { handlePrismaClientKnownRequestError, handlePrismaClientUnknownRequestError, handlePrismaClientValidationError, handlerPrismaClientInitializationError, handlerPrismaClientRustPanicError } from "../errorHelpers/handlePrismaErrors.js"
+import { handleZodError } from "../errorHelpers/handleZodError.js"
 
 
 export const globalErrorHandler = async (err: any, req: Request, res: Response, next: NextFunction) => {

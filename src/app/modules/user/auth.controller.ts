@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendResponse } from "../../shared/sendResponse";
-import { userServices } from "./auth.services";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendResponse } from "../../shared/sendResponse.js";
+import { userServices } from "./auth.services.js";
 
 
 
@@ -40,8 +40,23 @@ const updateUserStatus = catchAsync(
   }
 )
 
+const getMe = catchAsync(
+  async (req: Request, res: Response) => {
+    const email = req.user?.email;
+
+    const result = await userServices.getMe(email)
+
+    sendResponse(res, {
+      httpStatusCode: 200,
+      success: true,
+      message: "User fetched successfully",
+      data: result
+    })
+  }
+)
+
 export const userController = {
- 
+ getMe,
   getAllUsers,
   updateUserStatus
 } 

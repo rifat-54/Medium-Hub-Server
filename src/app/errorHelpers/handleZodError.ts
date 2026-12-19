@@ -1,6 +1,6 @@
 import status from "http-status"
 import z, { success } from "zod";
-import type { IErrorResponse, IErrorSources } from "../interface/error.interface";
+import type { IErrorResponse, IErrorSources } from "../interface/error.interface.js";
 
 
 export const handleZodError = (err: z.ZodError): IErrorResponse => {

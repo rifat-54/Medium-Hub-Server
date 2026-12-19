@@ -1,4 +1,4 @@
-import type { ReactionType } from "../../../../generated/prisma/enums";
+import type { ReactionType } from "../../../generated/prisma/enums.ts";
 
 export interface ICreateReactionPayload {
     blogId: string;

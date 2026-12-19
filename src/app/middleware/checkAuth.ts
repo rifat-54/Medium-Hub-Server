@@ -1,11 +1,19 @@
 import type { Request, Response, NextFunction } from "express";
-import AppError from "../errorHelpers/appError";
+import AppError from "../errorHelpers/appError.js";
 import status from "http-status";
-import { auth } from "../lib/auth";
-import { prisma } from "../lib/prisma";
-import { jwtUtils } from "../utils/jwt";
-import { envVariables } from "../config/env";
-import type { UserRole } from "../../../generated/prisma/enums";
+import { prisma } from "../lib/prisma.js";
+import { jwtUtils } from "../utils/jwt.js";
+import { envVariables } from "../config/env.js";
+import type { UserRole } from "../../generated/prisma/enums.ts";
+import type { JwtPayload } from "jsonwebtoken";
+
+declare global {
+  namespace Express {
+    interface Request {
+      user: JwtPayload;
+    }
+  }
+}
 
 export const checkAuth = (...authRole: UserRole[]) => {
 

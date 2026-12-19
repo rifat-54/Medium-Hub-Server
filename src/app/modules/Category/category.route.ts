@@ -1,7 +1,7 @@
 import express from 'express';
-import { categoryController } from './category.controller';
-import { checkAuth } from '../../middleware/checkAuth';
-import { UserRole } from '../../../../generated/prisma/enums';
+import { categoryController } from './category.controller.js';
+import { checkAuth } from '../../middleware/checkAuth.js';
+import { UserRole } from '../../../generated/prisma/enums.ts';
 
 const router = express.Router();
 

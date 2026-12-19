@@ -1,10 +1,10 @@
 import express from 'express';
 
-import { blogController } from './blog.controller';
-import { checkAuth } from '../../middleware/checkAuth';
-import { UserRole } from '../../../../generated/prisma/enums';
-import { validateRequest } from '../../middleware/validateRequest';
-import { blogValidationSchema } from './blog.validation';
+import { blogController } from './blog.controller.js';
+import { checkAuth } from '../../middleware/checkAuth.js';
+import { UserRole } from '../../../generated/prisma/enums.ts';
+import { validateRequest } from '../../middleware/validateRequest.js';
+import { blogValidationSchema } from './blog.validation.js';
 
 const router = express.Router();
 

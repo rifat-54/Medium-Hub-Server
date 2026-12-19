@@ -1,7 +1,7 @@
 import express from 'express';
-import { bookmarkController } from './bookmark.controller';
-import { checkAuth } from '../../middleware/checkAuth';
-import { UserRole } from '../../../../generated/prisma/enums';
+import { bookmarkController } from './bookmark.controller.js';
+import { checkAuth } from '../../middleware/checkAuth.js';
+import { UserRole } from '../../../generated/prisma/enums.ts';
 
 
 const router = express.Router();

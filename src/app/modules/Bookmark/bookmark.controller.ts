@@ -1,6 +1,6 @@
-import { catchAsync } from "../../shared/catchAsync";
-import { bookmarkService } from "./bookmark.service";
-import { sendResponse } from "../../shared/sendResponse";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { bookmarkService } from "./bookmark.service.js";
+import { sendResponse } from "../../shared/sendResponse.js";
 import httpStatus from "http-status";
 import type { Request, Response } from "express";
 

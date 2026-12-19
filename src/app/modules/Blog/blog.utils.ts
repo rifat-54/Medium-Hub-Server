@@ -1,5 +1,5 @@
 import slugify from "slugify";
-import { prisma } from "../../lib/prisma";
+import { prisma } from "../../lib/prisma.js";
 
 export const generateSlugFromTitle = async (title: string) => {
     const baseSlug = slugify(title, {

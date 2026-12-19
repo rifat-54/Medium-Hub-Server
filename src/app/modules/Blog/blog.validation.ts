@@ -1,6 +1,6 @@
 
 import z from "zod"
-import { BlogStatus } from "../../../../generated/prisma/enums";
+import { BlogStatus } from "../../../generated/prisma/enums.ts";
 
 const createBlogZodSchema = z.object({
     title: z

@@ -1,11 +1,11 @@
 import status from "http-status";
-import AppError from "../../errorHelpers/appError";
-import { auth } from "../../lib/auth";
-import { prisma } from "../../lib/prisma";
-import { tokenUtils } from "../../utils/cookie";
-import type { ILoginUserPayload, IRegisterUserPayload } from "./auth.interface";
-import { jwtUtils } from "../../utils/jwt";
-import { envVariables } from "../../config/env";
+import AppError from "../../errorHelpers/appError.js";
+import { auth } from "../../lib/auth.js";
+import { prisma } from "../../lib/prisma.js";
+import { tokenUtils } from "../../utils/cookie.js";
+import type { ILoginUserPayload, IRegisterUserPayload } from "./auth.interface.js";
+import { jwtUtils } from "../../utils/jwt.js";
+import { envVariables } from "../../config/env.js";
 import type { JwtPayload } from "jsonwebtoken";
 
 
@@ -101,6 +101,16 @@ const loginUser = async (payload: ILoginUserPayload) => {
 };
 
 
+const logOut=async(sessionToken:string)=>{
+  const result=await auth.api.signOut({
+    headers:new Headers({
+      Authorization:`Bearer ${sessionToken}`
+    })
+  })
+  console.log("logout : ",result)
+  return result;
+}
+
 const getNewtoken=async(refreshToken:string,sessionToken:string)=>{
 
     const isSessionExists=await prisma.session.findUnique({
@@ -173,5 +183,6 @@ export const authServices = {
   registerUser,
   loginUser,
   getAllUsers,
-  getNewtoken
+  getNewtoken,
+  logOut
 };

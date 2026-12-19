@@ -1,8 +1,8 @@
 import status from "http-status";
-import AppError from "../../errorHelpers/appError";
-import type { ICreateCategoryPayload } from "./category.interface";
+import AppError from "../../errorHelpers/appError.js";
+import type { ICreateCategoryPayload } from "./category.interface.js";
 import slugify from "slugify";
-import { prisma } from "../../lib/prisma";
+import { prisma } from "../../lib/prisma.js";
 
 const createCategory = async (payload: ICreateCategoryPayload) => {
     const trimmedName = payload.name.trim();

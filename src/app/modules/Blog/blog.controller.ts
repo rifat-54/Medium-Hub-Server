@@ -1,9 +1,9 @@
-import { catchAsync } from "../../shared/catchAsync";
+import { catchAsync } from "../../shared/catchAsync.js";
 import type { Request, Response } from "express";
-import { blogService } from "./blog.service";
-import { sendResponse } from "../../shared/sendResponse";
+import { blogService } from "./blog.service.js";
+import { sendResponse } from "../../shared/sendResponse.js";
 import status from "http-status";
-import type { BlogStatus } from "../../../../generated/prisma/enums";
+import type { BlogStatus } from "../../../generated/prisma/enums.ts";
 
 const createBlog = catchAsync(
     async (req: Request, res: Response) => {

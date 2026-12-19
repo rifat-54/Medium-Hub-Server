@@ -1,8 +1,22 @@
 
-import type { UserStatus } from "../../../../generated/prisma/enums";
-import AppError from "../../errorHelpers/appError";
-import { prisma } from "../../lib/prisma";
+import type { UserStatus } from "../../../generated/prisma/enums.ts";
+import AppError from "../../errorHelpers/appError.js";
+import { prisma } from "../../lib/prisma.js";
 import status from "http-status";
+
+
+const getMe=async(email:string)=>{
+    const user=await prisma.user.findUnique({
+      where:{
+        email
+      }
+    })
+    if(!user){
+      throw new AppError(status.NOT_FOUND,"User not found")
+    }
+    console.log("Current user => ",user)
+    return user;
+}
 
 const getAllUsers = async () => {
   const data = await prisma.user.findMany()
@@ -27,7 +41,7 @@ const updateUserStatus = async (userId: string, userStatus: UserStatus, ownerId:
 
 
 export const userServices = {
-
+getMe,
   getAllUsers,
   updateUserStatus
 };

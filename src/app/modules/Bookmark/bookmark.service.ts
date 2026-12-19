@@ -1,5 +1,5 @@
-import { prisma } from "../../lib/prisma";
-import type { ICreateBookmarkPayload } from "./bookmark.interface";
+import { prisma } from "../../lib/prisma.js";
+import type { ICreateBookmarkPayload } from "./bookmark.interface.js";
 
 const createBookmark = async (
   payload: ICreateBookmarkPayload,

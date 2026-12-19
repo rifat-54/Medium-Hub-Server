@@ -1,7 +1,7 @@
 import type { JWTPayload } from "better-auth";
-import type { Response } from "express";
-import { jwtUtils } from "./jwt";
-import { envVariables } from "../config/env";
+import type { CookieOptions, Response } from "express";
+import { jwtUtils } from "./jwt.js";
+import { envVariables } from "../config/env.js";
 import type { SignOptions } from "jsonwebtoken";
 
 const createAccessToken = (payload: JWTPayload): string => {
@@ -52,12 +52,17 @@ const setBetterAuthSessionInCookie = (res: Response, token: string) => {
     })
 }
 
+const clearCookie=(res:Response,key:string,options:CookieOptions)=>{
+    res.clearCookie(key,options)
+}
+
 export const tokenUtils = {
     createAccessToken,
     createRefreshToken,
     setAccessTokenInCookie,
     setRefreshTokenInCookie,
     setBetterAuthSessionInCookie,
+    clearCookie
 }
 
 

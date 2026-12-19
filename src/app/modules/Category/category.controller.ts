@@ -1,7 +1,7 @@
-import { catchAsync } from "../../shared/catchAsync";
+import { catchAsync } from "../../shared/catchAsync.js";
 import type { Request, Response } from "express"
-import { categoryService } from "./category.service";
-import { sendResponse } from "../../shared/sendResponse";
+import { categoryService } from "./category.service.js";
+import { sendResponse } from "../../shared/sendResponse.js";
 import status from "http-status";
 
 const createCategory = catchAsync(

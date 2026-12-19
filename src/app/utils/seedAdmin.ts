@@ -1,8 +1,8 @@
 
-import { auth } from "../lib/auth";
-import { prisma } from "../lib/prisma";
-import { UserRole } from "../../../generated/prisma/enums";
-import { envVariables } from "../config/env";
+import { auth } from "../lib/auth.js";
+import { prisma } from "../lib/prisma.js";
+import { UserRole } from "../../generated/prisma/enums.ts";
+import { envVariables } from "../config/env.js";
 
 const seedAdmin = async () => {
     try {

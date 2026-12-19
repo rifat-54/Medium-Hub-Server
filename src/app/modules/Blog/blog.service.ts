@@ -1,9 +1,9 @@
 import status from "http-status";
-import { BlogStatus } from "../../../../generated/prisma/enums";
-import AppError from "../../errorHelpers/appError";
-import { prisma } from "../../lib/prisma";
-import type { ICreateBlogPayload, IUpdateBlogPayload } from "./blog.interface";
-import { generateSlugFromTitle } from "./blog.utils";
+import { BlogStatus } from "../../../generated/prisma/enums.ts";
+import AppError from "../../errorHelpers/appError.js";
+import { prisma } from "../../lib/prisma.js";
+import type { ICreateBlogPayload, IUpdateBlogPayload } from "./blog.interface.js";
+import { generateSlugFromTitle } from "./blog.utils.js";
 
 
 // reaction count for blog

@@ -1,8 +1,8 @@
 import status from "http-status";
-import { prisma } from "../../lib/prisma";
-import type { ICreateReactionPayload } from "./reaction.interface";
-import AppError from "../../errorHelpers/appError";
-import { ReactionType } from "../../../../generated/prisma/enums";
+import { prisma } from "../../lib/prisma.js";
+import type { ICreateReactionPayload } from "./reaction.interface.js";
+import AppError from "../../errorHelpers/appError.js";
+import { ReactionType } from "../../../generated/prisma/enums.ts";
 
 
 const createReaction = async (payload: ICreateReactionPayload, userId: string) => {

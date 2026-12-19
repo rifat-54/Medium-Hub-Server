@@ -1,6 +1,6 @@
 import status from "http-status"
-import { Prisma } from "../../../generated/prisma/client"
-import type { IErrorResponse, IErrorSources } from "../interface/error.interface"
+import { Prisma } from "../../generated/prisma/client.js"
+import type { IErrorResponse, IErrorSources } from "../interface/error.interface.js"
 
 
 const getStatusCodeFromPrismaError = (errorCode: string) => {

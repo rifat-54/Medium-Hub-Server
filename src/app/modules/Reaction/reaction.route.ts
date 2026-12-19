@@ -1,9 +1,9 @@
 import express from 'express';
-import { reactionController } from './reaction.controller';
-import { checkAuth } from '../../middleware/checkAuth';
-import { UserRole } from '../../../../generated/prisma/enums';
-import { validateRequest } from '../../middleware/validateRequest';
-import reactionValidation from './reaction.validation';
+import { reactionController } from './reaction.controller.js';
+import { checkAuth } from '../../middleware/checkAuth.js';
+import { UserRole } from '../../../generated/prisma/enums.ts';
+import { validateRequest } from '../../middleware/validateRequest.js';
+import reactionValidation from './reaction.validation.js';
 
 
 const router = express.Router();

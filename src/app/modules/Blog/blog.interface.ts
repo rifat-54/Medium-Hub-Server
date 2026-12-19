@@ -1,4 +1,4 @@
-import type { BlogStatus } from "../../../../generated/prisma/enums";
+import type { BlogStatus } from "../../../generated/prisma/enums.ts";
 
 export interface ICreateBlogPayload {
     title: string;

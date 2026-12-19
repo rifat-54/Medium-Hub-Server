@@ -2,12 +2,13 @@ import express from "express"
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import type { Request, Response } from "express"
-import { envVariables } from "./app/config/env"
-import { notFound } from "./app/middleware/notFound"
-import { IndexRoutes } from "./app/routes"
-import { auth } from "./app/lib/auth"
+import { envVariables } from "./app/config/env.js"
+import { notFound } from "./app/middleware/notFound.js"
+
+import { auth } from "./app/lib/auth.js"
 import { toNodeHandler } from "better-auth/node"
-import { globalErrorHandler } from "./app/middleware/globalErrorHandler"
+import { globalErrorHandler } from "./app/middleware/globalErrorHandler.js"
+import { IndexRoutes } from "./app/routes/index.ts"
 
 
 const app = express()

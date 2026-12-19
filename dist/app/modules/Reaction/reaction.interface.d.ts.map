@@ -1,0 +1,1 @@
+{"version":3,"file":"reaction.interface.d.ts","sourceRoot":"","sources":["../../../../src/app/modules/Reaction/reaction.interface.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,YAAY,EAAE,MAAM,oCAAoC,CAAC;AAEvE,MAAM,WAAW,sBAAsB;IACnC,MAAM,EAAE,MAAM,CAAC;IACf,IAAI,EAAE,YAAY,CAAC;CACtB"}

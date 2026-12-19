@@ -1,4 +1,4 @@
-import type { IRequestUser } from "./requestUser.interface";
+import type { IRequestUser } from "./requestUser.interface.js";
 
 declare global {
     namespace Express {

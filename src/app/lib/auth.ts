@@ -1,7 +1,8 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { prisma } from "./prisma";
-import { UserRole } from "../../../generated/prisma/enums";
+import { prisma } from "./prisma.js";
+import { UserRole } from "../../generated/prisma/enums.ts";
+
 
 // your prisma client instance
 

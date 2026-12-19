@@ -1,5 +1,5 @@
 import z from "zod"
-import { ReactionType } from "../../../../generated/prisma/enums";
+import { ReactionType } from "../../../generated/prisma/enums.ts";
 
 const reactionZodSchema = z.object({
     blogId: z.string().min(1, "Blog ID is required"),
