@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { catchAsync } from "../../shared/catchAsync.js";
 import { sendResponse } from "../../shared/sendResponse.js";
 import { userServices } from "./auth.services.js";
+import type { UserRole } from "../../../generated/prisma/enums.ts";
 
 
 
@@ -56,24 +57,41 @@ const getMe = catchAsync(
 )
 
 
-const getAdminDashboardStats = catchAsync(
+const getStats = catchAsync(
   async (req: Request, res: Response) => {
 
-    const result = await userServices.getAdminDashboardStats()
+    const userId=req.user.id as string
+    const role=req.user.role as UserRole
+
+    const result = await userServices.getStats(userId,role)
 
     sendResponse(res, {
       httpStatusCode: 200,
       success: true,
-      message: "Admin Dashboard Stats fetched successfully",
+      message: "Dashboard Stats fetched successfully",
+      data: result
+    })
+  }
+)
+const getPublicStats = catchAsync(
+  async (req: Request, res: Response) => {
+
+    const result = await userServices.getPublicStats()
+
+    sendResponse(res, {
+      httpStatusCode: 200,
+      success: true,
+      message: "Public Stats fetched successfully",
       data: result
     })
   }
 )
 
 export const userController = {
-  getAdminDashboardStats,
+  getStats,
  getMe,
   getAllUsers,
-  updateUserStatus
+  updateUserStatus,
+  getPublicStats
 } 
 

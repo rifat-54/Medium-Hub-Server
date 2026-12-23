@@ -1,5 +1,5 @@
 
-import type { UserStatus } from "../../../generated/prisma/enums.ts";
+import { UserRole, type UserStatus } from "../../../generated/prisma/enums.ts";
 import AppError from "../../errorHelpers/appError.js";
 import { prisma } from "../../lib/prisma.js";
 import status from "http-status";
@@ -136,11 +136,182 @@ const getAdminDashboardStats = async () => {
   };
 };
 
+const getUserDashboardStats = async (userId: string) => {
+  const [
+    totalBlogs,
+    publishedBlogs,
+    draftBlogs,
+    archivedBlogs,
+    totalLikes,
+    totalCommentsReceived,
+    totalCommentsMade,
+    totalBookmarks,
+  ] = await Promise.all([
+    // Total blogs created by user
+    prisma.blog.count({
+      where: {
+        authorId: userId,
+      },
+    }),
+
+    // Published blogs
+    prisma.blog.count({
+      where: {
+        authorId: userId,
+        status: "PUBLISHED",
+      },
+    }),
+
+    // Draft blogs
+    prisma.blog.count({
+      where: {
+        authorId: userId,
+        status: "DRAFT",
+      },
+    }),
+
+    // Archived blogs
+    prisma.blog.count({
+      where: {
+        authorId: userId,
+        status: "ARCHIVED",
+      },
+    }),
+
+    // Total likes received on user's blogs
+    prisma.reaction.count({
+      where: {
+        type: "LIKE",
+        blog: {
+          authorId: userId,
+        },
+      },
+    }),
+
+    // Total comments received on user's blogs
+    prisma.comment.count({
+      where: {
+        blog: {
+          authorId: userId,
+        },
+      },
+    }),
+
+    // Total comments made by user
+    prisma.comment.count({
+      where: {
+        authorId: userId,
+      },
+    }),
+
+    // Total bookmarks saved by user
+    prisma.bookmark.count({
+      where: {
+        userId,
+      },
+    }),
+  ]);
+
+  return {
+    blogs: {
+      total: totalBlogs,
+      published: publishedBlogs,
+      draft: draftBlogs,
+      archived: archivedBlogs,
+    },
+
+    engagement: {
+      totalLikes,
+      totalCommentsReceived,
+    },
+
+    activity: {
+      totalCommentsMade,
+      totalBookmarks,
+    },
+  };
+};
+
+
+const getStats = async (userId: string, userRole: UserRole) => {
+  if (userRole === UserRole.ADMIN) {
+    return await getAdminDashboardStats();
+  }
+
+  if (userRole === UserRole.USER) {
+    return await getUserDashboardStats(userId);
+  }
+
+  throw new AppError(status.FORBIDDEN, "Unauthorized access");
+};
+
+
+const getPublicStats = async () => {
+  const [
+    totalWriters,
+    totalBlogs,
+    totalCategories,
+    totalComments,
+    totalLikes,
+  ] = await Promise.all([
+    prisma.user.count({
+      where: {
+        role: "USER",
+        status: "ACTIVE",
+        isDeleted: false,
+      },
+    }),
+
+    prisma.blog.count({
+      where: {
+        status: "PUBLISHED",
+      },
+    }),
+
+    prisma.category.count({
+      where: {
+        blogs: {
+          some: {
+            status: "PUBLISHED",
+          },
+        },
+      },
+    }),
+
+    prisma.comment.count({
+      where: {
+        blog: {
+          status: "PUBLISHED",
+        },
+      },
+    }),
+
+    prisma.reaction.count({
+      where: {
+        type: "LIKE",
+        blog: {
+          status: "PUBLISHED",
+        },
+      },
+    }),
+  ]);
+
+  return {
+    totalWriters,
+    totalBlogs,
+    totalCategories,
+    totalComments,
+    totalLikes,
+  };
+};
+
 
 
 export const userServices = {
   getAdminDashboardStats,
   getMe,
   getAllUsers,
-  updateUserStatus
+  updateUserStatus,
+  getStats,
+  getPublicStats
 };
