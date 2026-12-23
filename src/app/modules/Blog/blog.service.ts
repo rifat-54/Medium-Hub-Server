@@ -190,6 +190,46 @@ const getAllBlog = async () => {
     return result;
 }
 
+const getFeaturedBlogs = async () => {
+  const blogs = await prisma.blog.findMany({
+    where: {
+      isFeatured: true,
+      status: "PUBLISHED",
+    },
+    take: 3,
+    orderBy: {
+      publishedAt: "desc",
+    },
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      excerpt: true,
+      coverImage: true,
+      publishedAt: true,
+
+      author: {
+        select: {
+          name: true,
+          image: true,
+        },
+      },
+
+      category: {
+        select: {
+          name: true,
+        },
+      },
+    },
+  });
+
+  console.log("Feature blog: ",blogs)
+
+  return blogs;
+};
+
+
+
 // get all blog for admin with all status
 
 const getAllBlogForAdmin = async () => {
@@ -319,5 +359,6 @@ export const blogService = {
     getBlogBySlug,
     deleteBlog,
     getMyBlog,
-    getAllBlogForAdmin
+    getAllBlogForAdmin,
+    getFeaturedBlogs
 };

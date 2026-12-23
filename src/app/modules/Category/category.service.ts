@@ -118,10 +118,39 @@ const deleteCategory = async (id: string) => {
     return category;
 }
 
+// const getAllCategory = async () => {
+//     const categories = await prisma.category.findMany();
+//     return categories;
+// }
+
 const getAllCategory = async () => {
-    const categories = await prisma.category.findMany();
-    return categories;
-}
+  const categories = await prisma.category.findMany({
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      description: true,
+
+      _count: {
+        select: {
+          blogs: {
+            where: {
+              status: "PUBLISHED",
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return categories.map((category) => ({
+    id: category.id,
+    name: category.name,
+    slug: category.slug,
+    description: category.description,
+    blogCount: category._count.blogs,
+  }));
+};
 
 export const categoryService = {
     createCategory,

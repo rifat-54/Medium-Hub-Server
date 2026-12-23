@@ -10,6 +10,7 @@ const router = express.Router();
 
 
 router.get('/', blogController.getAllBlog)
+router.get('/freture-blog', blogController.getFeaturedBlogs)
 
 // admin routes
 router.get("/all-blogs", checkAuth(UserRole.ADMIN), blogController.getAllBlogForAdmin)

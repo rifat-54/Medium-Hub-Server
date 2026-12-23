@@ -58,6 +58,18 @@ const getAllBlog = catchAsync(
     }
 )
 
+const getFeaturedBlogs = catchAsync(
+    async (req: Request, res: Response) => {
+        const result = await blogService.getFeaturedBlogs()
+        sendResponse(res, {
+            httpStatusCode: status.OK,
+            success: true,
+            message: "Feature Blogs fetched successfully",
+            data: result
+        })
+    }
+)
+
 const getBlogById = catchAsync(
     async (req: Request, res: Response) => {
         const id = req.params.id as string
@@ -130,5 +142,6 @@ export const blogController = {
     getBlogBySlug,
     deleteBlog,
     getMyBlog,
-    getAllBlogForAdmin
+    getAllBlogForAdmin,
+    getFeaturedBlogs
 };
