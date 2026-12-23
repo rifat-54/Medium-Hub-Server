@@ -55,7 +55,23 @@ const getMe = catchAsync(
   }
 )
 
+
+const getAdminDashboardStats = catchAsync(
+  async (req: Request, res: Response) => {
+
+    const result = await userServices.getAdminDashboardStats()
+
+    sendResponse(res, {
+      httpStatusCode: 200,
+      success: true,
+      message: "Admin Dashboard Stats fetched successfully",
+      data: result
+    })
+  }
+)
+
 export const userController = {
+  getAdminDashboardStats,
  getMe,
   getAllUsers,
   updateUserStatus

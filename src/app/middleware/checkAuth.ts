@@ -19,7 +19,7 @@ export const checkAuth = (...authRole: UserRole[]) => {
 
     return async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const sessionToken = req.cookies["better-auth.session_token"]
+            const sessionToken = req.cookies["better-auth.session_token"] || req.cookies["__Secure-better-auth.session_token"];
             console.log("sessionToken => ", req.headers.cookie, sessionToken)
 
             console.log("Cookie Header:", req.headers.cookie);

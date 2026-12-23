@@ -4,6 +4,8 @@ import { jwtUtils } from "./jwt.js";
 import { envVariables } from "../config/env.js";
 import type { SignOptions } from "jsonwebtoken";
 
+const isProduction = envVariables.NODE_ENV === "production";
+
 const createAccessToken = (payload: JWTPayload): string => {
     const accessToken = jwtUtils.createToken(payload, envVariables.ACCESS_TOKEN_SECRET, {
         expiresIn: envVariables.ACCESS_TOKEN_EXPIRE_IN
@@ -11,6 +13,7 @@ const createAccessToken = (payload: JWTPayload): string => {
     )
     return accessToken;
 }
+
 
 const createRefreshToken = (payload: JWTPayload): string => {
     // console.log("expire in", envVariables.REFRESH_TOKEN_EXPIRE_IN)
@@ -25,8 +28,8 @@ const createRefreshToken = (payload: JWTPayload): string => {
 const setAccessTokenInCookie = (res: Response, token: string) => {
     res.cookie("access_token", token, {
         httpOnly: true,
-        secure: true,
-        sameSite: "none",
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
         path: "/",
         maxAge: 1000 * 60 * 60 * 24 * 7 // 7 days
     })
@@ -35,8 +38,8 @@ const setAccessTokenInCookie = (res: Response, token: string) => {
 const setRefreshTokenInCookie = (res: Response, token: string) => {
     res.cookie("refresh_token", token, {
         httpOnly: true,
-        secure: true,
-        sameSite: "none",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
         path: "/",
         maxAge: 1000 * 60 * 60 * 24 * 7 // 7 days
     })
@@ -45,8 +48,8 @@ const setRefreshTokenInCookie = (res: Response, token: string) => {
 const setBetterAuthSessionInCookie = (res: Response, token: string) => {
     res.cookie("better-auth.session_token", token, {
         httpOnly: true,
-        secure: true,
-        sameSite: "none",
+      secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
         path: "/",
         maxAge: 1000 * 60 * 60 * 24 * 7 // 7 days    
     })

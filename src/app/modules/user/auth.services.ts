@@ -40,8 +40,107 @@ const updateUserStatus = async (userId: string, userStatus: UserStatus, ownerId:
 }
 
 
+
+const getAdminDashboardStats = async () => {
+  const [
+    totalUsers,
+    activeUsers,
+    suspendedUsers,
+    totalBlogs,
+    publishedBlogs,
+    draftBlogs,
+    archivedBlogs,
+    rejectedBlogs,
+    bannedBlogs,
+    totalComments,
+    totalCategories,
+    totalReactions,
+    totalBookmarks,
+  ] = await Promise.all([
+    prisma.user.count({
+      where: { isDeleted: false },
+    }),
+
+    prisma.user.count({
+      where: {
+        status: "ACTIVE",
+        isDeleted: false,
+      },
+    }),
+
+    prisma.user.count({
+      where: {
+        status: "SUSPENDED",
+        isDeleted: false,
+      },
+    }),
+
+    prisma.blog.count(),
+
+    prisma.blog.count({
+      where: { status: "PUBLISHED" },
+    }),
+
+    prisma.blog.count({
+      where: { status: "DRAFT" },
+    }),
+
+    prisma.blog.count({
+      where: { status: "ARCHIVED" },
+    }),
+
+    prisma.blog.count({
+      where: { status: "REJECTED" },
+    }),
+
+    prisma.blog.count({
+      where: { status: "BANNED" },
+    }),
+
+    prisma.comment.count(),
+
+    prisma.category.count(),
+
+    prisma.reaction.count({
+      where: { type: "LIKE" },
+    }),
+
+    prisma.bookmark.count(),
+  ]);
+
+  return {
+    users: {
+      total: totalUsers,
+      active: activeUsers,
+      suspended: suspendedUsers,
+    },
+
+    blogs: {
+      total: totalBlogs,
+      published: publishedBlogs,
+      draft: draftBlogs,
+      archived: archivedBlogs,
+      rejected: rejectedBlogs,
+      banned: bannedBlogs,
+    },
+
+    engagement: {
+      totalComments,
+      totalLikes: totalReactions,
+      totalBookmarks,
+    },
+
+    categories: {
+      total: totalCategories,
+    },
+  };
+};
+
+
+
 export const userServices = {
-getMe,
+  getAdminDashboardStats,
+  getMe,
   getAllUsers,
   updateUserStatus
 };
