@@ -1,110 +1,85 @@
-## About the Project
+# Medium Hub — Backend
 
-**Medium Hub** is a full-stack blogging platform inspired by Medium.
-Readers can discover and read published blogs, writers can create and
-manage their own content, and administrators can manage users and
-platform content.
+A scalable REST API powering **Medium Hub**, a full-stack blogging platform inspired by Medium. The backend handles authentication, authorization, blog management, user profiles, categories, comments, likes, bookmarks, and administrative operations.
 
-The project is designed to demonstrate full-stack development, REST API
-design, authentication, role-based access control, database modeling,
-and responsive UI/UX.
+Built with Node.js, Express.js, TypeScript, PostgreSQL, and Prisma ORM.
 
-## Features
+## Overview
 
-### Readers
+Medium Hub provides a platform where readers can discover and interact with published articles, writers can create and manage their content, and administrators can manage platform resources.
 
--   Browse published blogs.
--   Search, filter, sort, and paginate blog listings.
--   View blog details and public author profiles.
--   Explore blogs by category.
+The backend is designed with a modular architecture, centralized error handling, request validation, and role-based access control.
 
-### Registered Users
+## Key Features
 
--   Register and log in.
--   Create, edit, publish, unpublish, and delete their own blogs.
--   Save drafts.
--   Like and bookmark blogs.
--   Comment on blogs and optionally reply to comments.
--   Manage their profile.
--   View their blogs and bookmarks in a dashboard.
+### Authentication & Authorization
+- User registration and login.
+- Session and token-based authentication through the configured authentication system.
+- Role-based access control.
+- Protected routes and resource ownership verification.
 
-### Administrators
+### Blog Management
+- Create, update, publish, and delete blogs.
+- Save and manage draft articles.
+- Retrieve published blogs.
+- Search, filter, sort, and paginate blog listings.
+- Retrieve featured blogs and blog details.
 
--   View platform statistics.
--   Manage users and roles.
--   Activate or suspend accounts.
--   Create and manage categories.
--   Manage and feature blogs.
--   Moderate comments.
+### User Management
+- Retrieve public author profiles.
+- Manage user profiles.
+- Manage user roles and account status.
+- Activate or suspend user accounts.
 
-### User Experience
+### Engagement
+- Like and bookmark blogs.
+- Add comments and replies.
+- Retrieve blog interactions.
 
--   Responsive layouts for mobile, tablet, and desktop.
--   Form validation and useful error messages.
--   Loading, empty, and error states.
--   Reusable UI components.
+### Category Management
+- Create, update, and delete categories.
+- Retrieve available categories.
+- Retrieve blogs by category.
+
+### Administration
+- View platform statistics.
+- Manage users and roles.
+- Manage blogs and categories.
+- Moderate comments.
+- Feature selected blogs.
 
 ## Technology Stack
 
- 
-| Item               | Details                                      |
-| ------------------ | -------------------------------------------- |
-| **Project Name**   | Medium Hub                                   |
-| **Type**           | Medium-inspired blogging platform            |
-| **Frontend**       | Next.js App Router, TypeScript, Tailwind CSS |
-| **Backend**        | Node.js, Express.js, TypeScript              |
-| **Database**       | PostgreSQL with Prisma ORM                   |
-| **Authentication** | Better Auth and JWT      |
-| **Validation**     | Zod                                          |
-| **Deployment**     | Vercel (frontend), Render/Railway (backend)  |
-## Project Structure
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | REST API framework |
+| TypeScript | Type-safe development |
+| PostgreSQL | Relational database |
+| Prisma ORM | Database access and schema management |
+| Better Auth | Authentication |
+| JWT | Token-based authentication where applicable |
+| Zod | Request validation |
+| npm | Package management |
 
-The frontend and backend are maintained as separate
-projects/repositories.
+## Project Architecture
 
-### Frontend
+The backend follows a modular structure to keep business logic organized and maintainable.
 
-``` text
-medium-hub-client/
-├── public/
-├── src/
-│   ├── app/
-│   │   ├── (public)/
-│   │   │   ├── page.tsx
-│   │   │   ├── blogs/
-│   │   │   ├── categories/
-│   │   │   ├── authors/
-│   │   │   ├── about/
-│   │   │   └── contact/
-│   │   ├── (auth)/
-│   │   │   ├── login/
-│   │   │   └── register/
-│   │   ├── dashboard/
-│   │   └── admin/
-│   ├── components/
-│   ├── services/
-│   ├── hooks/
-│   ├── lib/
-│   ├── providers/
-│   └── types/
-├── .env.example
-└── package.json
-```
-
-### Backend
-
-``` text
+```text
 medium-hub-server/
 ├── prisma/
 │   ├── schema.prisma
 │   ├── migrations/
 │   └── seed.ts
+│
 ├── src/
 │   ├── config/
 │   ├── lib/
 │   ├── middlewares/
 │   ├── error-helpers/
 │   ├── utils/
+│   │
 │   ├── modules/
 │   │   ├── auth/
 │   │   ├── users/
@@ -113,183 +88,217 @@ medium-hub-server/
 │   │   ├── comments/
 │   │   ├── likes/
 │   │   └── bookmarks/
+│   │
 │   ├── routes/
 │   ├── app.ts
 │   └── server.ts
+│
 ├── .env.example
-└── package.json
+├── package.json
+└── tsconfig.json
 ```
 
-## User Roles
+### Architecture Principles
 
-  -----------------------------------------------------------------------
-  Role                                Permissions
-  ----------------------------------- -----------------------------------
-  Guest                               Read published blogs, search, and
-                                      view public author profiles
+- **Modular design:** Features are separated into independent modules.
+- **Separation of concerns:** Routes, controllers, services, and data access responsibilities are kept separate.
+- **Centralized error handling:** Consistent error responses across the API.
+- **Input validation:** Request data is validated before processing.
+- **Backend authorization:** Permissions and ownership are verified on the server.
 
-  User                                Guest permissions, plus manage own
-                                      blogs, like, bookmark, comment, and
-                                      edit own profile
+## User Roles & Permissions
 
-  Admin                               Manage users, roles, categories,
-                                      blogs, and comments
-  -----------------------------------------------------------------------
+| Role | Permissions |
+|---|---|
+| Guest | Browse published blogs, search content, and view public author profiles. |
+| User | Guest permissions, plus manage own blogs, like, bookmark, comment, and update own profile. |
+| Admin | Manage users, roles, categories, blogs, and comments. |
 
-> **Note:** Guest is an unauthenticated visitor, not a database role.
-> The database roles are planned as `USER` and `ADMIN`. All
-> authorization rules must be enforced by the backend.
+**Note:** Guest is an unauthenticated visitor, not a database role. The database roles are `USER` and `ADMIN`. All authorization rules are enforced by the backend.
 
+## API Documentation
 
-## API Overview
+**Base URL**
 
-Base path: `/api/v1`
+```text
+/api/v1
+```
 
-  Method   Endpoint                    Description                Access
-  -------- --------------------------- -------------------------- --------
-  GET      `/health`                   API health check           Public
-  GET      `/blogs`                    List published blogs       Public
-  GET      `/blogs/:slug`              Get blog details           Public
-  GET      `/blogs/featured`           Get featured blogs         Public
-  GET      `/categories`               List categories            Public
-  GET      `/categories/:slug/blogs`   List blogs in a category   Public
-  GET      `/users/:username`          Public author profile      Public
-  POST     `/blogs`                    Create a blog or draft     User
-  PATCH    `/blogs/:id`                Update own blog            Owner
-  DELETE   `/blogs/:id`                Delete own blog            Owner
-  POST     `/blogs/:blogId/like`       Like a blog                User
-  POST     `/blogs/:blogId/bookmark`   Bookmark a blog            User
-  POST     `/blogs/:blogId/comments`   Add a comment              User
-  GET      `/admin/users`              List users                 Admin
-  POST     `/categories`               Create a category          Admin
+### Public Endpoints
 
-This is a high-level overview; see the project PRD for the full planned
-endpoint list. Authentication endpoint paths may differ if Better Auth
-handles authentication directly.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | API health check |
+| GET | `/blogs` | Retrieve published blogs |
+| GET | `/blogs/:slug` | Retrieve blog details |
+| GET | `/blogs/featured` | Retrieve featured blogs |
+| GET | `/categories` | Retrieve categories |
+| GET | `/categories/:slug/blogs` | Retrieve blogs by category |
+| GET | `/users/:username` | Retrieve public author profile |
+
+### Authenticated User Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/blogs` | Create a blog or draft |
+| PATCH | `/blogs/:id` | Update own blog |
+| DELETE | `/blogs/:id` | Delete own blog |
+| POST | `/blogs/:blogId/like` | Like a blog |
+| POST | `/blogs/:blogId/bookmark` | Bookmark a blog |
+| POST | `/blogs/:blogId/comments` | Add a comment |
+
+### Admin Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/admin/users` | Retrieve users |
+| POST | `/categories` | Create a category |
+
+**Note:** This is a high-level API overview. The complete endpoint list, request parameters, response formats, and authentication requirements should be documented alongside the implemented routes. Authentication endpoints may be handled directly by Better Auth.
 
 ## Getting Started
 
 ### Prerequisites
 
-Install the following before running the project:
+Make sure you have installed:
 
--   Node.js (LTS recommended)
--   npm
--   PostgreSQL database
--   Git
+- Node.js (LTS recommended)
+- npm
+- PostgreSQL
+- Git
 
-### 1. Clone the repositories
+### 1. Clone the Repository
 
-The frontend and backend are separate repositories. Replace the
-placeholders with your actual GitHub repository URLs.
-
-``` bash
-git clone <FRONTEND_REPOSITORY_URL>
+```bash
 git clone <BACKEND_REPOSITORY_URL>
+cd medium-hub-server
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
-Run in each project directory:
-
-``` bash
+```bash
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
-Create a `.env` file in each project using its `.env.example`. See
-[Environment Variables](#environment-variables).
+Create a `.env` file in the project root:
 
-### 4. Set up the database
+```env
+NODE_ENV=development
+PORT=5000
 
-From the backend directory, after configuring `DATABASE_URL` and Prisma:
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
 
-``` bash
+FRONTEND_URL="http://localhost:3000"
+```
+
+Add any additional authentication secrets or provider configuration required by your implementation.
+
+Never commit real credentials or secret keys to the repository.
+
+### 4. Set Up the Database
+
+Generate the Prisma Client:
+
+```bash
 npx prisma generate
+```
+
+Apply database migrations:
+
+```bash
 npx prisma migrate dev
 ```
 
-If a seed script is configured, run it using the command defined in the
-backend `package.json`.
+If a seed script is configured, execute it using the command defined in `package.json`.
 
-### 5. Start the development servers
+### 5. Start the Development Server
 
-Run in the backend directory:
-
-``` bash
+```bash
 npm run dev
 ```
 
-Run in the frontend directory:
+The API should now be available at:
 
-``` bash
-npm run dev
+```text
+http://localhost:5000
 ```
 
-The local URLs below are examples; use the ports configured in your
-project.
+API base URL:
 
--   Frontend: `http://localhost:3000`
--   Backend: `http://localhost:5000`
--   API base path: `http://localhost:5000/api/v1`
+```text
+http://localhost:5000/api/v1
+```
+
+The actual port depends on your environment configuration.
+
+## Available Scripts
+
+The following are common commands. Check `package.json` for the exact scripts configured in this repository.
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the application |
+| `npm run start` | Start the production server |
+| `npx prisma generate` | Generate Prisma Client |
+| `npx prisma migrate dev` | Create and apply development migrations |
+| `npx prisma studio` | Open Prisma Studio |
 
 ## Environment Variables
 
-### Frontend `.env.example`
+| Variable | Description |
+|---|---|
+| `NODE_ENV` | Application environment |
+| `PORT` | Backend server port |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `FRONTEND_URL` | Frontend origin allowed by CORS |
 
-``` env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
-```
+Additional environment variables may be required depending on the authentication configuration.
 
-Only expose variables prefixed with `NEXT_PUBLIC_` if the browser needs
-them. Never put private secrets in frontend variables.
+## Security & Best Practices
 
-### Backend `.env.example`
+The backend follows these security principles:
 
-``` env
-NODE_ENV=development
-PORT=5000
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public
-FRONTEND_URL=http://localhost:3000
-```
-
-Add authentication secrets or provider configuration only if required by
-the chosen authentication method. Do not commit real credentials.
-
-## Development Scripts
-
-The exact scripts depend on the installed packages and project
-configuration. Common examples:
-
-  Command                    Purpose
-  -------------------------- --------------------------------------
-  `npm run dev`              Start the development server
-  `npm run build`            Build the application
-  `npm run start`            Start the production server
-  `npx prisma generate`      Generate Prisma Client
-  `npx prisma migrate dev`   Create/apply a development migration
-
-Check each repository's `package.json` for the actual available scripts.
-
-## Security and Validation
-
--   Validate request bodies and query parameters with Zod.
--   Enforce authentication, role, and resource ownership on the backend.
--   Prevent users from changing their own role to `ADMIN`.
--   Do not expose secrets or stack traces in production responses.
--   Use environment variables for credentials.
--   Configure CORS for the deployed frontend origin.
--   Return consistent API responses and handle errors centrally.
+- Validate request bodies and query parameters using Zod.
+- Verify authentication before accessing protected resources.
+- Enforce role-based permissions on the backend.
+- Verify resource ownership before allowing updates or deletion.
+- Prevent users from assigning themselves administrative privileges.
+- Store sensitive configuration in environment variables.
+- Configure CORS for trusted frontend origins.
+- Avoid exposing internal errors and stack traces in production.
+- Use centralized error handling for consistent API responses.
 
 ## Deployment
 
-Typical deployment plan:
+The backend can be deployed using platforms such as Render or Railway.
 
-1.  Create a managed PostgreSQL database.
-2.  Deploy the backend to Render or Railway.
-3.  Set production environment variables and run Prisma migrations.
-4.  Deploy the frontend to Vercel.
-5.  Configure the frontend API URL and backend CORS origin.
-6.  Test authentication, blog CRUD, permissions, and error states on the
-    live site.
+Recommended deployment workflow:
+
+1. Set up a production PostgreSQL database.
+2. Configure production environment variables.
+3. Deploy the backend application.
+4. Apply Prisma migrations to the production database.
+5. Configure CORS with the deployed frontend origin.
+6. Verify authentication, API endpoints, and database connectivity.
+7. Test role-based access and resource permissions.
+
+## Related Project
+
+**Frontend:** Medium Hub Client
+
+The frontend is maintained in a separate repository and communicates with this backend through REST API endpoints.
+
+## Author
+
+**MD. Mashur Rahman Rifat**
+
+- Portfolio: https://rifat-dev-portfolio.vercel.app
+- GitHub: https://github.com/rifat-54
+- LinkedIn: https://www.linkedin.com/in/md-mashur-rahaman-rifat-28a61640b
+
+---
+
+*Medium Hub — Built to make writing, sharing, and discovering ideas easier.*
