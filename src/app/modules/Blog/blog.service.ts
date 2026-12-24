@@ -4,6 +4,7 @@ import AppError from "../../errorHelpers/appError.js";
 import { prisma } from "../../lib/prisma.js";
 import type { ICreateBlogPayload, IUpdateBlogPayload } from "./blog.interface.js";
 import { generateSlugFromTitle } from "./blog.utils.js";
+import type { Prisma } from "../../../generated/prisma/client.ts";
 
 
 // reaction count for blog
@@ -160,35 +161,137 @@ const updateStatus = async (id: string, blogStatus: BlogStatus) => {
     return data;
 }
 
-const getAllBlog = async () => {
-    const blog = await prisma.blog.findMany({
-        where: {
-            status: BlogStatus.PUBLISHED
-        },
-        include: {
-            category: true,
-            author: {
-                select: {
-                    id: true,
-                    name: true,
-                    email: true
-                }
-            },
-            reactions: true
-        }
-    })
+// const getAllBlog = async () => {
+//     const blog = await prisma.blog.findMany({
+//         where: {
+//             status: BlogStatus.PUBLISHED
+//         },
+//         include: {
+//             category: true,
+//             author: {
+//                 select: {
+//                     id: true,
+//                     name: true,
+//                     email: true
+//                 }
+//             },
+//             reactions: true
+//         }
+//     })
 
-    if(!blog) return null;
+//     if(!blog) return null;
 
-    const result=blog.map((b)=>{
-        const {reactions,...blogData}=b
-        const reactionsCount=reactionCount(reactions)
-        return {...blogData,reactions, reactionsCount: reactionsCount}
-    })
+//     const result=blog.map((b)=>{
+//         const {reactions,...blogData}=b
+//         const reactionsCount=reactionCount(reactions)
+//         return {...blogData,reactions, reactionsCount: reactionsCount}
+//     })
 
 
-    return result;
+//     return result;
+// }
+
+
+interface GetAllBlogParams {
+    search?: string | undefined;
+    page?: number;
+    limit?: number;
 }
+
+const getAllBlog = async ({
+    search,
+    page = 1,
+    limit = 10,
+}: GetAllBlogParams) => {
+
+    const skip = (page - 1) * limit;
+
+    const where: Prisma.BlogWhereInput = {
+        status: BlogStatus.PUBLISHED,
+
+        ...(search && {
+            OR: [
+                {
+                    title: {
+                        contains: search,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    excerpt: {
+                        contains: search,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    content: {
+                        contains: search,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    author: {
+                        name: {
+                            contains: search,
+                            mode: "insensitive",
+                        },
+                    },
+                },
+                {
+                    category: {
+                        name: {
+                            contains: search,
+                            mode: "insensitive",
+                        },
+                    },
+                },
+            ],
+        }),
+    };
+
+    const [blogs, total] = await Promise.all([
+        prisma.blog.findMany({
+            where,
+            skip,
+            take: limit,
+            orderBy: {
+                publishedAt: "desc",
+            },
+            include: {
+                category: true,
+                author: {
+                    select: {
+                        id: true,
+                        name: true,
+                        image: true,
+                    },
+                },
+                reactions: true,
+            },
+        }),
+
+        prisma.blog.count({ where }),
+    ]);
+
+    const result = blogs.map((blog) => {
+        const reactionsCount = reactionCount(blog.reactions);
+
+        return {
+            ...blog,
+            reactionsCount,
+        };
+    });
+
+    return {
+        data: result,
+        meta: {
+            total,
+            page,
+            limit,
+            totalPages: Math.ceil(total / limit),
+        },
+    };
+};
 
 const getFeaturedBlogs = async () => {
   const blogs = await prisma.blog.findMany({
