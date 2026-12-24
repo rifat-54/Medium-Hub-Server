@@ -194,6 +194,7 @@ const updateStatus = async (id: string, blogStatus: BlogStatus) => {
 
 interface GetAllBlogParams {
     search?: string | undefined;
+    categorySlug?: string | undefined;
     page?: number;
     limit?: number;
 }
@@ -202,12 +203,19 @@ const getAllBlog = async ({
     search,
     page = 1,
     limit = 10,
+    categorySlug
 }: GetAllBlogParams) => {
 
     const skip = (page - 1) * limit;
 
     const where: Prisma.BlogWhereInput = {
         status: BlogStatus.PUBLISHED,
+
+            ...(categorySlug && {
+        category: {
+            slug: categorySlug,
+        },
+    }),
 
         ...(search && {
             OR: [

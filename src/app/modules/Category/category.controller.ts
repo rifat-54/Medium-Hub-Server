@@ -59,9 +59,26 @@ const getAllCategory = catchAsync(
 )
 
 
+const getAllCategoriesWithSearchFeature = catchAsync(
+    async (req: Request, res: Response) => {
+
+        const search = req.query.search as string | undefined;
+
+        const result = await categoryService.getAllCategoriesWithSearchFeature(search);
+
+        sendResponse(res, {
+            httpStatusCode: status.OK,
+            success: true,
+            message: "Categories fetched successfully",
+            data: result,
+        });
+    }
+);
+
 export const categoryController = {
     createCategory,
     updateCategory,
     deleteCategory,
-    getAllCategory
+    getAllCategory,
+    getAllCategoriesWithSearchFeature
 };

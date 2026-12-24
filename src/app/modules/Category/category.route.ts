@@ -7,6 +7,7 @@ const router = express.Router();
 
 router.post("/", checkAuth(UserRole.ADMIN, UserRole.USER), categoryController.createCategory)
 router.get("/", categoryController.getAllCategory)
+router.get("/all", categoryController.getAllCategoriesWithSearchFeature)
 router.patch("/:id", checkAuth(UserRole.ADMIN), categoryController.updateCategory)
 router.delete("/:id", checkAuth(UserRole.ADMIN), categoryController.deleteCategory)
 

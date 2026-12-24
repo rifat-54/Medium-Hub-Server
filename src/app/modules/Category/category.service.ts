@@ -3,6 +3,7 @@ import AppError from "../../errorHelpers/appError.js";
 import type { ICreateCategoryPayload } from "./category.interface.js";
 import slugify from "slugify";
 import { prisma } from "../../lib/prisma.js";
+import { BlogStatus } from "../../../generated/prisma/enums.ts";
 
 const createCategory = async (payload: ICreateCategoryPayload) => {
     const trimmedName = payload.name.trim();
@@ -118,10 +119,7 @@ const deleteCategory = async (id: string) => {
     return category;
 }
 
-// const getAllCategory = async () => {
-//     const categories = await prisma.category.findMany();
-//     return categories;
-// }
+
 
 const getAllCategory = async () => {
   const categories = await prisma.category.findMany({
@@ -152,9 +150,57 @@ const getAllCategory = async () => {
   }));
 };
 
+const getAllCategoriesWithSearchFeature = async (search?: string) => {
+
+    const categories = await prisma.category.findMany({
+
+        ...(search?.trim() && {
+            where: {
+                OR: [
+                    {
+                        name: {
+                            contains: search.trim(),
+                            mode: "insensitive",
+                        },
+                    },
+                    {
+                        description: {
+                            contains: search.trim(),
+                            mode: "insensitive",
+                        },
+                    },
+                ],
+            },
+        }),
+
+        include: {
+            _count: {
+                select: {
+                    blogs: {
+                        where: {
+                            status: BlogStatus.PUBLISHED,
+                        },
+                    },
+                },
+            },
+        },
+
+        orderBy: {
+            name: "asc",
+        },
+    });
+
+    return categories.map((category) => ({
+        ...category,
+        blogCount: category._count.blogs,
+    }));
+};
+
+
 export const categoryService = {
     createCategory,
     updateCategory,
     deleteCategory,
-    getAllCategory
+    getAllCategory,
+    getAllCategoriesWithSearchFeature
 };
